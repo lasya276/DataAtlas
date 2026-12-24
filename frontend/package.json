@@ -7,9 +7,10 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node src/tests/test_experiments.mjs"
+    "test": "node src/tests/test_experiments.mjs && node src/tests/test_dataset_api.mjs"
   },
   "dependencies": {
+    "@vercel/blob": "^2.9.0",
     "axios": "^1.7.9",
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",

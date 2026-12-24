@@ -1,0 +1,9 @@
+{
+  "schedules": {
+    "blob-cleanup": {
+      "schedule": "0 * * * *",
+      "path": "/cron/cleanup",
+      "requestMethod": "GET"
+    }
+  }
+}

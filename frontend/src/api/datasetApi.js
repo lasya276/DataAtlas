@@ -1,7 +1,50 @@
 import apiClient from './client';
+import { uploadPresigned } from '@vercel/blob/client';
+
+const MAX_UPLOAD_SIZE_BYTES = 50 * 1024 * 1024;
+
+function getUploadServiceUrl() {
+  const uploadServiceUrl = import.meta.env.VITE_BLOB_UPLOAD_SERVICE_URL;
+  if (!uploadServiceUrl) {
+    throw new Error('The production Blob upload service is not configured.');
+  }
+  return uploadServiceUrl;
+}
+
+async function getUploadReservation(file, signal) {
+  const response = await fetch(getUploadServiceUrl(), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      type: 'modelmind.create-upload',
+      payload: { filename: file.name, size: file.size },
+    }),
+    signal,
+  });
+
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(result?.error || 'Unable to authorize the CSV upload.');
+  }
+  if (
+    !result ||
+    typeof result !== 'object' ||
+    typeof result.dataset_id !== 'string' ||
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+      result.dataset_id
+    ) ||
+    typeof result.pathname !== 'string' ||
+    result.pathname !== `datasets/${result.dataset_id}.csv` ||
+    typeof result.authorization !== 'string'
+  ) {
+    throw new Error('The upload service returned an invalid reservation.');
+  }
+  return result;
+}
 
 /**
- * Uploads a CSV file to the backend POST /upload endpoint.
+ * Uploads a CSV to private Vercel Blob in production and uses the local
+ * multipart endpoint during development.
  *
  * @param {File} file - The CSV file to upload.
  * @param {Function} onUploadProgress - Callback for tracking upload progress.
@@ -9,25 +52,71 @@ import apiClient from './client';
  * @returns {Promise<Object>} Backend response with dataset metadata and dataset_id.
  */
 export async function uploadDataset(file, onUploadProgress, signal) {
-  const formData = new FormData();
-  formData.append('file', file);
-
-  const response = await apiClient.post('/upload', formData, {
-    headers: {
-      'Content-Type': 'multipart/form-data',
-    },
-    onUploadProgress: (progressEvent) => {
-      if (onUploadProgress && progressEvent.total) {
-        const percentCompleted = Math.round(
-          (progressEvent.loaded * 100) / progressEvent.total
-        );
-        onUploadProgress(percentCompleted);
+  try {
+    if (import.meta.env.PROD) {
+      if (!file || file.size > MAX_UPLOAD_SIZE_BYTES) {
+        throw new Error('File size exceeds the maximum allowed limit of 50 MB.');
       }
-    },
-    signal,
-  });
 
-  return response.data;
+      const uploadServiceUrl = getUploadServiceUrl();
+      const reservation = await getUploadReservation(file, signal);
+      const uploadedBlob = await uploadPresigned(
+        reservation.pathname,
+        file,
+        {
+          access: 'private',
+          handleUploadUrl: uploadServiceUrl,
+          clientPayload: reservation.authorization,
+          contentType: 'text/csv',
+          abortSignal: signal,
+          onUploadProgress: ({ percentage }) => {
+            if (onUploadProgress) onUploadProgress(Math.round(percentage));
+          },
+        }
+      );
+
+      if (uploadedBlob.pathname !== reservation.pathname) {
+        throw new Error('The uploaded Blob pathname did not match its reservation.');
+      }
+
+      const response = await apiClient.post(
+        '/upload/finalize',
+        {
+          dataset_id: reservation.dataset_id,
+          pathname: reservation.pathname,
+          filename: file.name,
+        },
+        { signal }
+      );
+      if (onUploadProgress) onUploadProgress(100);
+      return response.data;
+    }
+
+    const formData = new FormData();
+    formData.append('file', file);
+
+    const response = await apiClient.post('/upload', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+      onUploadProgress: (progressEvent) => {
+        if (onUploadProgress && progressEvent.total) {
+          const percentCompleted = Math.round(
+            (progressEvent.loaded * 100) / progressEvent.total
+          );
+          onUploadProgress(percentCompleted);
+        }
+      },
+      signal,
+    });
+
+    return response.data;
+  } catch (error) {
+    if (signal?.aborted) {
+      const cancellationError = new Error('canceled');
+      cancellationError.name = 'CanceledError';
+      throw cancellationError;
+    }
+    throw error;
+  }
 }
 
 /**

@@ -5,7 +5,9 @@ and downloading cleaned CSV datasets.
 """
 
 from typing import Optional, Dict, Any
+from urllib.parse import quote
 import json
+import re
 from fastapi import (
     APIRouter,
     File,
@@ -17,13 +19,42 @@ from fastapi import (
     Response,
     status,
 )
+from starlette.concurrency import run_in_threadpool
 from app.data_engine.cleaner import clean_dataset
+from app.data_engine import storage
 from app.data_engine.storage import (
     resolve_dataset_from_request,
     save_dataset,
     get_dataset,
     get_dataset_preview,
 )
+
+
+def _format_size_limit_label(limit_bytes: int) -> str:
+    limit_mb = limit_bytes / (1024 * 1024)
+    return f"{int(limit_mb)} MB" if limit_mb == int(limit_mb) else f"{limit_mb:.2f} MB"
+
+
+def _build_content_disposition(filename: str) -> str:
+    """Builds a header-injection-safe Content-Disposition attachment header."""
+    raw_name = filename if isinstance(filename, str) else "dataset.csv"
+    # Strip path segments, control characters, quotes, and header delimiters
+    sanitized = re.sub(r"[\x00-\x1f\x7f/\\\"';]+", "_", raw_name).strip(" .")
+    if not sanitized:
+        sanitized = "dataset.csv"
+    if not sanitized.lower().endswith(".csv"):
+        sanitized = f"{sanitized}.csv"
+    if len(sanitized) > 255:
+        sanitized = sanitized[:251] + ".csv"
+
+    ascii_fallback = sanitized.encode("ascii", errors="ignore").decode("ascii")
+    ascii_fallback = re.sub(r"[^A-Za-z0-9._-]+", "_", ascii_fallback).strip("._")
+    if not ascii_fallback or not ascii_fallback.lower().endswith(".csv"):
+        ascii_fallback = "dataset.csv"
+
+    if ascii_fallback == sanitized:
+        return f'attachment; filename="{ascii_fallback}"'
+    return f'attachment; filename="{ascii_fallback}"; filename*=UTF-8\'\'{quote(sanitized, safe="")}'
 
 # Supported top-level cleaning operation keys
 VALID_OPERATION_KEYS = {
@@ -147,8 +178,21 @@ async def clean_dataset_endpoint(
 
     # 5. Save cleaned dataset for download (preserving original dataset untouched)
     cleaned_csv_bytes = cleaned_df.to_csv(index=False).encode("utf-8")
+    max_size_bytes = storage.MAX_UPLOAD_SIZE_BYTES
+    if len(cleaned_csv_bytes) > max_size_bytes:
+        raise HTTPException(
+            status_code=status.HTTP_413_CONTENT_TOO_LARGE,
+            detail=(
+                f"Cleaned CSV size exceeds the maximum allowed limit of "
+                f"{_format_size_limit_label(max_size_bytes)}."
+            ),
+        )
     cleaned_filename = f"cleaned_{filename}" if not filename.startswith("cleaned_") else filename
-    cleaned_dataset_id = save_dataset(file_bytes=cleaned_csv_bytes, filename=cleaned_filename)
+    cleaned_dataset_id = await run_in_threadpool(
+        save_dataset,
+        file_bytes=cleaned_csv_bytes,
+        filename=cleaned_filename,
+    )
 
     return {
         "status": "success",
@@ -165,7 +209,11 @@ async def clean_dataset_endpoint(
 async def preview_cleaned_dataset(dataset_id: str):
     """Returns the first 20 rows and total dimensions of a stored dataset."""
     try:
-        return get_dataset_preview(dataset_id, preview_limit=20)
+        return await run_in_threadpool(
+            get_dataset_preview,
+            dataset_id,
+            preview_limit=20,
+        )
     except ValueError as err:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -184,7 +232,7 @@ async def download_cleaned_dataset(dataset_id: str):
     Downloads a stored CSV dataset by its unique dataset_id.
     """
     try:
-        file_bytes, filename = get_dataset(dataset_id)
+        file_bytes, filename = await run_in_threadpool(get_dataset, dataset_id)
     except ValueError as err:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -199,7 +247,7 @@ async def download_cleaned_dataset(dataset_id: str):
     return Response(
         content=file_bytes,
         media_type="text/csv",
-        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+        headers={"Content-Disposition": _build_content_disposition(filename)},
     )
 
 
