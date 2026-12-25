@@ -1,8 +1,9 @@
 import React from 'react';
 
 /**
- * Editorial Data Lab surface card.
- * Pure White background with delicate Soft Stone border and minimal shadow.
+ * DataAtlas surface card.
+ * Soft white surface with warm hairline border and restrained radius.
+ * Preserves all existing props and layout slots.
  */
 export default function Card({
   children,
@@ -17,19 +18,19 @@ export default function Card({
 }) {
   return (
     <Component
-      className={`bg-white border border-stone rounded-sm shadow-sm overflow-hidden ${className}`}
+      className={`bg-surface border border-line rounded-xl overflow-hidden ${className}`}
       {...props}
     >
       {(title || subtitle || headerAction) && (
-        <div className="px-6 py-4 border-b border-stone flex items-start justify-between gap-4">
-          <div>
+        <div className="px-6 py-5 border-b border-line-light flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div className="min-w-0">
             {title && (
-              <h3 className="font-serif text-lg font-semibold text-navy tracking-tight">
+              <h3 className="font-serif text-[22px] leading-snug font-medium text-ink tracking-tight">
                 {title}
               </h3>
             )}
             {subtitle && (
-              <p className="text-xs text-navy/70 mt-0.5 font-sans leading-relaxed">
+              <p className="text-xs text-ink-secondary mt-1 font-sans leading-relaxed">
                 {subtitle}
               </p>
             )}
@@ -39,7 +40,7 @@ export default function Card({
       )}
       <div className={noPadding ? '' : 'p-6'}>{children}</div>
       {footer && (
-        <div className="px-6 py-3.5 bg-stone-light/40 border-t border-stone text-xs text-navy/75">
+        <div className="px-6 py-4 bg-surface-soft border-t border-line-light text-xs text-ink-secondary">
           {footer}
         </div>
       )}

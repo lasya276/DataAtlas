@@ -75,7 +75,7 @@ export default function DatasetIntelligenceView({ intelligenceData }) {
           </p>
           <p className="text-navy/80 leading-relaxed">
             Candidate target columns shown below are rule-based suggestions, not decisions.
-            ModelMind never automatically assigns a target column or forces supervised learning.
+            DataAtlas never automatically assigns a target column or forces supervised learning.
             If your dataset has no natural outcome to predict, unsupervised analyses—such as
             exploratory data analysis, anomaly detection, or clustering—are often the most insightful paths.
           </p>

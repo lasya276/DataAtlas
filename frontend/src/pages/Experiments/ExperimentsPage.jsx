@@ -241,7 +241,7 @@ export default function ExperimentsPage() {
         <Badge variant="teal" className="mb-2">Machine Learning</Badge>
         <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-navy">Experiments</h1>
         <p className="mt-1 max-w-3xl text-sm text-navy/70 leading-relaxed">
-          Configure and run classification, regression, clustering, or anomaly detection on your selected dataset version. Results use the existing ModelMind APIs.
+          Configure and run classification, regression, clustering, or anomaly detection on your selected dataset version. Results use the existing DataAtlas APIs.
         </p>
       </header>
 

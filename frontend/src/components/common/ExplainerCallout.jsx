@@ -1,9 +1,8 @@
 import React from 'react';
-import { BookOpen } from 'lucide-react';
 
 /**
- * Editorial callout specifically designed to demystify complex data science and ML terms.
- * Styled in Soft Sage with Deep Navy text to provide informative, welcoming guidance.
+ * Editorial callout designed to explain data analysis and machine learning ideas
+ * in clear, calm language without visual clutter.
  */
 export default function ExplainerCallout({
   term,
@@ -12,18 +11,15 @@ export default function ExplainerCallout({
 }) {
   return (
     <div
-      className={`bg-sage/40 border border-sage-dark/40 rounded-sm p-4 text-xs text-navy flex items-start gap-3 ${className}`}
+      className={`border-l-2 border-accent pl-5 py-1 text-sm text-ink-secondary ${className}`}
     >
-      <div className="p-1 rounded-sm bg-sage text-teal-dark shrink-0 mt-0.5">
-        <BookOpen className="w-3.5 h-3.5" />
-      </div>
-      <div className="space-y-0.5 leading-relaxed">
+      <div className="space-y-1 leading-relaxed">
         {term && (
-          <h4 className="font-semibold text-navy text-xs uppercase tracking-wider font-sans">
-            Concept: {term}
+          <h4 className="font-serif text-lg font-medium text-ink tracking-tight">
+            {term}
           </h4>
         )}
-        <div className="text-navy/85">{children}</div>
+        <div className="text-[13.5px] leading-relaxed text-ink-secondary">{children}</div>
       </div>
     </div>
   );

@@ -73,7 +73,7 @@ export default function ExperimentConfiguration({
   return (
     <Card
       title="Configure experiment"
-      subtitle="Choose the inputs explicitly. ModelMind will run only after you confirm."
+      subtitle="Choose the inputs explicitly. DataAtlas will run only after you confirm."
     >
       {isSupervised && (
         <div className="space-y-5">
