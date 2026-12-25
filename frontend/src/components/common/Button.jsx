@@ -1,8 +1,9 @@
 import React from 'react';
 
 /**
- * Editorial Data Lab button component.
- * Uses Deep Teal for primary emphasis, Soft Stone borders for secondary actions.
+ * DataAtlas button component.
+ * Primary emphasis uses warm muted olive-sage (#5F6855) with refined pill/soft radii.
+ * Preserves all existing props, variants, sizes, loading, and disabled states.
  */
 export default function Button({
   children,
@@ -17,25 +18,25 @@ export default function Button({
   ...props
 }) {
   const baseStyles =
-    'inline-flex items-center justify-center font-medium transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-teal/30 focus:ring-offset-1 select-none';
+    'inline-flex items-center justify-center font-sans font-medium tracking-[0.01em] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas select-none cursor-pointer';
 
   const sizeStyles = {
-    sm: 'text-xs px-3 py-1.5 rounded-sm gap-1.5',
-    md: 'text-sm px-4 py-2 rounded gap-2',
-    lg: 'text-base px-6 py-2.5 rounded gap-2.5',
+    sm: 'text-xs px-3.5 py-1.5 rounded-full gap-1.5',
+    md: 'text-sm px-5 py-2.5 rounded-full gap-2',
+    lg: 'text-[15px] px-7 py-3 rounded-full gap-2.5',
   };
 
   const variantStyles = {
     primary:
-      'bg-teal text-white hover:bg-teal-dark active:bg-teal-dark/90 shadow-sm disabled:bg-teal/50 disabled:cursor-not-allowed',
+      'bg-accent text-white hover:bg-accent-hover active:bg-accent-hover/95 shadow-sm disabled:bg-accent/45 disabled:text-white/90 disabled:shadow-none disabled:cursor-not-allowed',
     outline:
-      'bg-white text-navy border border-stone hover:bg-ivory hover:border-stone-dark active:bg-stone-light disabled:opacity-50 disabled:cursor-not-allowed',
+      'bg-transparent text-ink border border-line-strong hover:bg-surface hover:border-ink/40 active:bg-surface-muted disabled:opacity-50 disabled:cursor-not-allowed',
     ghost:
-      'bg-transparent text-navy hover:bg-stone-light active:bg-stone disabled:opacity-50 disabled:cursor-not-allowed',
+      'bg-transparent text-ink-secondary hover:text-ink hover:bg-surface-muted/80 active:bg-surface-muted disabled:opacity-50 disabled:cursor-not-allowed',
     secondary:
-      'bg-stone-light text-navy border border-stone hover:bg-stone disabled:opacity-50 disabled:cursor-not-allowed',
+      'bg-surface-muted text-ink border border-line hover:bg-line-light active:bg-line disabled:opacity-50 disabled:cursor-not-allowed',
     danger:
-      'bg-red-700 text-white hover:bg-red-800 active:bg-red-900 disabled:opacity-50 disabled:cursor-not-allowed',
+      'bg-[#9A3F34] text-white hover:bg-[#82332A] active:bg-[#6E2A22] disabled:opacity-50 disabled:cursor-not-allowed',
   };
 
   return (
@@ -52,6 +53,7 @@ export default function Button({
           xmlns="http://www.w3.org/2000/svg"
           fill="none"
           viewBox="0 0 24 24"
+          aria-hidden="true"
         >
           <circle
             className="opacity-25"
@@ -68,7 +70,7 @@ export default function Button({
           />
         </svg>
       ) : Icon ? (
-        <Icon className="w-4 h-4" />
+        <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
       ) : null}
       <span>{children}</span>
     </button>

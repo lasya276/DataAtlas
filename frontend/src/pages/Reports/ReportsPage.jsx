@@ -55,7 +55,7 @@ function downloadReport(run) {
   const anchor = document.createElement('a');
   const safeFilename = (run.filename || 'dataset').replace(/[^a-z0-9._-]+/gi, '_');
   anchor.href = url;
-  anchor.download = `modelmind_${run.experiment_type}_${safeFilename}_summary.json`;
+  anchor.download = `dataatlas_${run.experiment_type}_${safeFilename}_summary.json`;
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();

@@ -1,7 +1,8 @@
 import React from 'react';
 
 /**
- * Editorial status and categorization pill.
+ * DataAtlas editorial status and categorization badge.
+ * Preserves all existing variants and sizes while matching the warm olive-sage design system.
  */
 export default function Badge({
   children,
@@ -10,22 +11,22 @@ export default function Badge({
   className = '',
 }) {
   const sizeStyles = {
-    sm: 'text-[11px] px-2 py-0.5',
-    md: 'text-xs px-2.5 py-1',
+    sm: 'text-[11px] px-2.5 py-0.5',
+    md: 'text-xs px-3 py-1',
   };
 
   const variantStyles = {
-    sage: 'bg-sage text-navy border border-sage-dark/30 font-medium',
-    teal: 'bg-teal-soft text-teal-dark border border-teal/20 font-medium',
-    navy: 'bg-navy text-ivory font-medium',
-    stone: 'bg-stone text-navy/80 border border-stone-dark/30 font-medium',
-    amber: 'bg-amber-100 text-amber-900 border border-amber-300 font-medium',
-    red: 'bg-red-50 text-red-800 border border-red-200 font-medium',
+    sage: 'bg-accent-tint text-ink border border-accent-border font-medium',
+    teal: 'bg-accent-tint text-accent-hover border border-accent/25 font-medium',
+    navy: 'bg-ink text-canvas font-medium',
+    stone: 'bg-surface-muted text-ink-secondary border border-line font-medium',
+    amber: 'bg-amber-50 text-amber-900 border border-amber-300/80 font-medium',
+    red: 'bg-red-50 text-red-900 border border-red-200 font-medium',
   };
 
   return (
     <span
-      className={`inline-flex items-center rounded-sm font-sans tracking-wide leading-none select-none ${sizeStyles[size] || sizeStyles.md} ${variantStyles[variant] || variantStyles.sage} ${className}`}
+      className={`inline-flex items-center rounded-full font-sans tracking-wide leading-none select-none ${sizeStyles[size] || sizeStyles.md} ${variantStyles[variant] || variantStyles.sage} ${className}`}
     >
       {children}
     </span>
