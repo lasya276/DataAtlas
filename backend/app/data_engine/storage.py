@@ -81,23 +81,12 @@ def _is_vercel_environment() -> bool:
 
 
 def _get_blob_sdk():
-    """Loads the official synchronous Blob SDK and validates deployment credentials."""
-    if _is_vercel_environment():
-        has_token = any(
-            os.getenv(name)
-            for name in (
-                "VERCEL_OIDC_TOKEN",
-                "BLOB_READ_WRITE_TOKEN",
-                "VERCEL_BLOB_READ_WRITE_TOKEN",
-            )
+    """Loads the Blob SDK after validating the deployment store configuration."""
+    if _is_vercel_environment() and not os.getenv("BLOB_STORE_ID"):
+        raise RuntimeError(
+            "Vercel Blob storage is required in Vercel but is not configured. "
+            "Connect a Blob store and provide BLOB_STORE_ID."
         )
-        if not os.getenv("BLOB_STORE_ID") or not has_token:
-            raise RuntimeError(
-                "Vercel Blob storage is required in Vercel but is not configured. "
-                "Connect a Blob store and provide BLOB_STORE_ID plus "
-                "VERCEL_OIDC_TOKEN, BLOB_READ_WRITE_TOKEN, or "
-                "VERCEL_BLOB_READ_WRITE_TOKEN."
-            )
 
     try:
         from vercel.blob import sync as blob

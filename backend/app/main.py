@@ -8,6 +8,7 @@ import os
 from fastapi import FastAPI, Request, status
 from fastapi.responses import JSONResponse
 from starlette.types import ASGIApp, Receive, Scope, Send
+from vercel.headers import HeadersContext, headers_from_asgi_scope
 from app.routes.upload import router as upload_router
 from app.routes.profile import router as profile_router
 from app.routes.quality import router as quality_router
@@ -26,19 +27,24 @@ class ApiPrefixMiddleware:
         self.app = app
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
-        if scope["type"] == "http":
-            path = scope.get("path", "")
-            if path == "/api" or path.startswith("/api/"):
-                scope = dict(scope)
-                scope["path"] = path[4:] or "/"
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
 
-                raw_path = scope.get("raw_path")
-                if isinstance(raw_path, bytes) and (
-                    raw_path == b"/api" or raw_path.startswith(b"/api/")
-                ):
-                    scope["raw_path"] = raw_path[4:] or b"/"
+        path = scope.get("path", "")
+        if path == "/api" or path.startswith("/api/"):
+            scope = dict(scope)
+            scope["path"] = path[4:] or "/"
 
-        await self.app(scope, receive, send)
+            raw_path = scope.get("raw_path")
+            if isinstance(raw_path, bytes) and (
+                raw_path == b"/api" or raw_path.startswith(b"/api/")
+            ):
+                scope["raw_path"] = raw_path[4:] or b"/"
+
+        headers_context = HeadersContext(headers_from_asgi_scope(scope))
+        with headers_context.use():
+            await self.app(scope, receive, send)
 
 
 # Initialize the FastAPI application
