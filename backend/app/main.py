@@ -7,6 +7,7 @@ import os
 
 from fastapi import FastAPI, Request, status
 from fastapi.responses import JSONResponse
+from starlette.types import ASGIApp, Receive, Scope, Send
 from app.routes.upload import router as upload_router
 from app.routes.profile import router as profile_router
 from app.routes.quality import router as quality_router
@@ -19,12 +20,34 @@ from app.routes.regression import router as regression_router
 from app.routes.clustering import router as clustering_router
 from app.data_engine import storage
 
+
+class ApiPrefixMiddleware:
+    def __init__(self, app: ASGIApp):
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] == "http":
+            path = scope.get("path", "")
+            if path == "/api" or path.startswith("/api/"):
+                scope = dict(scope)
+                scope["path"] = path[4:] or "/"
+
+                raw_path = scope.get("raw_path")
+                if isinstance(raw_path, bytes) and (
+                    raw_path == b"/api" or raw_path.startswith(b"/api/")
+                ):
+                    scope["raw_path"] = raw_path[4:] or b"/"
+
+        await self.app(scope, receive, send)
+
+
 # Initialize the FastAPI application
 app = FastAPI(
     title="DataSift API",
     description="Universal Data Intelligence & ML Experimentation Platform - Backend Foundation",
     version="0.1.0"
 )
+app.add_middleware(ApiPrefixMiddleware)
 
 # Register route modules
 app.include_router(upload_router)
