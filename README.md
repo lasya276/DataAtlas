@@ -1,112 +1,200 @@
-# ModelMind 🧠
-### Universal Data Intelligence & ML Experimentation Platform
+# DataAtlas – Universal Data Intelligence & ML Experimentation Platform
 
-**From raw data to intelligent decisions.**
+**DataAtlas** is a full-stack data intelligence and machine learning experimentation platform that simplifies the data science workflow. It allows users to upload CSV datasets, analyze data quality, perform data cleaning, explore patterns through visualizations, detect anomalies, and experiment with machine learning models through an interactive web interface.
 
-ModelMind is a data intelligence and machine learning experimentation platform that transforms raw CSV datasets into meaningful insights and ML-ready data.
+The platform brings essential data analysis and ML experimentation capabilities together, eliminating the need to write separate scripts for every stage of the workflow.
 
-It brings dataset profiling, data quality assessment, intelligent preprocessing, exploratory data analysis, anomaly detection, and machine learning experimentation together in one unified workspace.
+---
 
-Instead of manually inspecting datasets and performing repetitive preprocessing tasks, users can understand data issues, review recommended transformations, customize cleaning operations, and experiment with machine learning algorithms through an intuitive interface.
+## 🌐 Live Demo
+
+**[Launch DataAtlas](https://dataatlas-nine.vercel.app/)**
+
+---
+
+## 📸 Screenshots
+
+### Dashboard
+![DataAtlas Dashboard](screenshots/image.png)
+
+### Dataset Profiling & Quality Analysis
+![Dataset Profiling](screenshots/image-2.png)
+
+### Data Cleaning
+![Data Cleaning](screenshots/image-3.png)
+
+### Exploratory Data Analysis
+![EDA](screenshots/image-4.png)
+
+### Machine Learning Experiments
+![ML Experiments](screenshots/image-5.png)
+
+### Anomaly Detection
+![Anomaly Detection](screenshots/image-6.png)
+---
 
 ## ✨ Key Features
 
-- **Dataset Profiling:** Automatically analyzes datasets, including dimensions, data types, statistical summaries, and column-level information.
-- **Data Quality Audit:** Detects missing values, duplicate records, inconsistent data, and other potential quality issues.
-- **Intelligent Cleaning:** Recommends suitable data-cleaning operations based on detected dataset issues.
-- **Customizable Transformations:** Allows users to review, modify, and approve cleaning recommendations before applying them.
-- **Data Preservation:** Keeps the original dataset intact while generating a separate cleaned dataset.
-- **Exploratory Data Analysis (EDA):** Provides visual and statistical insights into data distributions, relationships, and patterns.
-- **Anomaly Detection:** Identifies unusual observations using machine learning techniques, including Isolation Forest.
-- **Classification:** Supports supervised classification experimentation using Scikit-learn.
-- **Regression:** Enables regression-based experimentation for predicting numerical outcomes.
-- **Clustering:** Supports unsupervised learning experiments to discover patterns and group similar observations.
-- **Reports & Results:** Presents dataset analysis and experimentation results in an organized workspace.
-- **CSV Upload & Storage:** Supports CSV uploads up to 50 MiB, with private Vercel Blob storage in the deployed architecture.
+### 1. Dataset Upload & Management
+- Upload CSV datasets through an interactive interface.
+- Supports files up to 50 MB.
+- Uses private Vercel Blob storage for cloud-based dataset storage.
+- Handles file uploads through a dedicated upload service.
 
-## Application Screenshots
+### 2. Dataset Profiling
+- Automatically analyzes dataset structure.
+- Identifies numerical and categorical columns.
+- Displays row and column counts.
+- Generates descriptive statistical summaries.
+- Identifies missing values, unique values, and duplicate records.
 
-### Home Page
-<img width="959" height="495" alt="image" src="https://github.com/user-attachments/assets/8b64923e-0c09-48b3-be04-e6852f61d3f3" />
+### 3. Data Quality Analysis
+- Detects missing values and duplicate records.
+- Examines column data types and dataset consistency.
+- Identifies potential data-quality issues.
+- Helps users understand dataset readiness before analysis.
 
-### Upload Page
-<img width="959" height="494" alt="image" src="https://github.com/user-attachments/assets/cb1de03e-26dd-4dc9-9216-49fcc7f05626" />
+### 4. Data Cleaning
+- Handles missing values through supported cleaning operations.
+- Removes duplicate records.
+- Supports data transformations.
+- Provides cleaning recommendations and preview functionality.
+- Preserves the original dataset while applying changes to a working copy.
 
-### Dataset Page
-<img width="959" height="494" alt="image" src="https://github.com/user-attachments/assets/c8ccd818-0789-4481-b635-e5ecca6620f8" />
+### 5. Exploratory Data Analysis (EDA)
+- Explores numerical and categorical distributions.
+- Analyzes relationships between dataset features.
+- Generates statistical summaries and visualizations.
+- Helps identify patterns and correlations.
 
-### Analysis page
-<img width="1280" height="716" alt="WhatsApp Image 2026-11-26 at 1 11 26 AM" src="https://github.com/user-attachments/assets/619dbd25-43e4-4f99-91f4-af8e20b8bdef" />
+### 6. Anomaly Detection
+- Applies machine learning techniques to identify unusual observations.
+- Helps discover abnormal data patterns and potential outliers.
+- Supports further investigation of suspicious records.
 
-### Experiments page
-<img width="959" height="499" alt="image" src="https://github.com/user-attachments/assets/3aecd136-36ba-4f9a-ad77-71e22c27577f" />
+### 7. Machine Learning Experiments
 
-### Reports Page
-<img width="959" height="500" alt="image" src="https://github.com/user-attachments/assets/aee2fb51-6026-43ae-a6e0-8c40497bc879" />
+DataAtlas supports three major machine learning experiment categories:
 
-## ⚙️ How It Works
+**Classification**
+- Predicts categorical outcomes.
+- Supports model evaluation using metrics such as accuracy, precision, recall, and F1-score.
 
-1. **Upload:** Import a CSV dataset into the platform.
-2. **Analyze:** Generate dataset profiles and data quality reports.
-3. **Review:** Understand detected issues and recommended cleaning operations.
-4. **Customize:** Select or modify the suggested transformations.
-5. **Approve:** Review and approve the cleaning plan.
-6. **Transform:** Generate a cleaned dataset while preserving the original.
-7. **Experiment:** Perform EDA, anomaly detection, classification, regression, and clustering.
-8. **Explore Results:** Review insights and experimentation outputs.
+**Regression**
+- Predicts continuous numerical values.
+- Evaluates model performance using appropriate regression metrics.
+
+**Clustering**
+- Groups similar observations without predefined target labels.
+- Helps discover hidden patterns and structures in datasets.
+
+---
 
 ## 🛠️ Technology Stack
 
-| Category | Technologies |
+| Component | Technologies |
 |---|---|
-| Frontend | React, Vite, Tailwind CSS, JavaScript |
+| Frontend | React.js, Vite, JavaScript |
 | Backend | Python, FastAPI |
 | Data Processing | Pandas, NumPy |
 | Machine Learning | Scikit-learn |
-| Storage | Vercel Blob |
+| Cloud Storage | Vercel Blob |
 | Upload Service | Node.js, Vercel Blob SDK |
-| Testing | Pytest, Node.js Test Runner |
-| Version Control | Git, GitHub |
+| API Communication | REST APIs |
+| Testing | Pytest |
 | Deployment | Vercel |
+| Version Control | Git, GitHub |
 
-## 🏗️ Project Architecture
+---
 
-ModelMind follows a modular architecture that separates frontend interactions, backend data processing, machine learning operations, and direct file uploads.
+## 🏗️ System Architecture
+
+DataAtlas follows a multi-service architecture that separates the user interface, data-processing backend, and file-upload responsibilities.
 
 ```text
-ModelMind/
-│
-├── frontend/
-│   ├── src/
-│   ├── public/
-│   ├── package.json
-│   └── vite.config.js
-│
-├── backend/
-│   ├── app/
-│   │   ├── main.py
-│   │   ├── routes/
-│   │   └── data_engine/
-│   ├── tests/
-│   └── requirements.txt
-│
-├── blob-upload-service/
-│   ├── api/
-│   └── package.json
-│
-├── vercel.json
-├── DEPLOYMENT.md
-└── README.md
+                     USER
+                       |
+                       v
+              React + Vite Frontend
+                       |
+             +---------+---------+
+             |                   |
+             v                   v
+        FastAPI Backend     Upload Service
+             |                   |
+             |                   v
+             |              Vercel Blob
+             |              Cloud Storage
+             |                   |
+             +<------------------+
+             |
+             v
+        Data Processing
+        Pandas + NumPy
+             |
+             v
+       ML Experimentation
+         Scikit-learn
+             |
+             v
+     Results & Visualizations
+             |
+             v
+           Frontend
 ```
 
-### Architecture Overview
+---
 
-- **Frontend:** Provides the interactive interface for uploading, analyzing, cleaning, and experimenting with datasets.
-- **Backend:** Handles API requests, dataset processing, profiling, quality assessment, cleaning, EDA, and machine learning operations.
-- **Upload Service:** Handles direct CSV uploads to private Vercel Blob storage.
-- **Storage:** Stores uploaded datasets and associated metadata. The deployed application is configured for 48-hour dataset retention, with scheduled cleanup.
+## ⚙️ How It Works
 
-## 🚀 Getting Started
+1. **Dataset Upload:** The user uploads a CSV file through the React frontend.
+2. **Cloud Storage:** The dedicated upload service handles the upload workflow and stores the file in private Vercel Blob storage.
+3. **Backend Processing:** FastAPI handles application requests and retrieves the dataset for processing.
+4. **Dataset Analysis:** Pandas and NumPy perform profiling, quality checks, cleaning, and statistical analysis.
+5. **Visualization:** The frontend presents dataset summaries and analytical results.
+6. **ML Experimentation:** Scikit-learn performs classification, regression, clustering, and anomaly detection operations.
+7. **Results:** Users can explore experiment outputs and download cleaned datasets.
+
+---
+
+## 🔌 Backend API Modules
+
+The FastAPI backend exposes REST endpoints for the application's major operations.
+
+| Endpoint | Purpose |
+|---|---|
+| `/upload` | Dataset upload operations |
+| `/profile` | Dataset profiling |
+| `/quality` | Data quality analysis |
+| `/intelligence` | Dataset intelligence |
+| `/clean` | Data cleaning |
+| `/eda` | Exploratory data analysis |
+| `/anomaly` | Anomaly detection |
+| `/classify` | Classification experiments |
+| `/regression` | Regression experiments |
+| `/cluster` | Clustering experiments |
+
+---
+
+## 🧪 Testing
+
+Backend functionality is tested using **Pytest**.
+
+The test suite covers:
+- API endpoint behavior.
+- Dataset profiling and validation.
+- Data cleaning operations.
+- Machine learning functionality.
+- Error handling and edge cases.
+- API prefix middleware.
+- Request-scoped Blob OIDC authentication.
+- Concurrent request isolation.
+
+**Latest verified test result:** 339 tests passed.
+
+---
+
+## 🚀 Running Locally
 
 ### Prerequisites
 
@@ -114,112 +202,76 @@ ModelMind/
 - Node.js and npm
 - Git
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/lasya276/ModelMind.git
-cd ModelMind
+git clone https://github.com/lasya276/DataAtlas.git
+cd DataAtlas
 ```
 
-### 2. Backend Setup
-
-Navigate to the backend directory:
-
-```bash
-cd backend
-```
-
-Create a virtual environment:
-
-```bash
-python -m venv .venv
-```
-
-Activate the virtual environment.
-
-**Windows PowerShell:**
+### 2. Set up the backend
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
-```
+cd backend
 
-Install dependencies:
+python -m venv .venv
 
-```bash
+.venv\Scripts\Activate.ps1
+
 pip install -r requirements.txt
-```
 
-Start the backend server:
-
-```bash
 python -m uvicorn app.main:app --reload --port 8000
 ```
 
-The backend will be available at:
+Backend API: `http://localhost:8000`
 
-`http://localhost:8000`
+API documentation: `http://localhost:8000/docs`
 
-### 3. Frontend Setup
+### 3. Set up the frontend
 
-Open another terminal and navigate to the frontend directory:
+Open another terminal:
 
 ```bash
 cd frontend
-```
 
-Install dependencies:
-
-```bash
 npm install
-```
 
-Start the development server:
-
-```bash
 npm run dev
 ```
 
-Open the local URL displayed in your terminal (typically `http://localhost:5173`).
+Open the local frontend URL displayed in the terminal.
 
-### 4. Storage and Deployment Configuration
-
-The production architecture uses a separate Node.js upload service and a private Vercel Blob store.
-
-For deployment configuration, environment variables, storage setup, and scheduled cleanup, refer to [DEPLOYMENT.md](DEPLOYMENT.md).
-
-**Note:** The Vite development proxy supports local frontend-to-backend communication. Production routing and Blob upload configuration must be set up separately.
-
-## 🔐 Data Handling
-
-- Original datasets are preserved during cleaning operations.
-- Cleaned datasets are generated separately.
-- The production architecture uses private Blob storage.
-- Registered datasets have a 48-hour retention period.
-- Unfinalized uploads are eligible for cleanup after a one-hour grace period.
-- Physical deletion is performed through scheduled cleanup and may be delayed.
-
-## 🔮 Future Scope
-
-- Expanded machine learning algorithms and experimentation options.
-- More advanced model evaluation metrics and comparisons.
-- Experiment history and model tracking.
-- Automated feature engineering.
-- Additional visualization and reporting capabilities.
-- Support for more dataset formats.
-
-## 🎯 Project Vision
-
-ModelMind aims to simplify data understanding and machine learning experimentation by bringing data preparation, automated insights, and ML workflows into a single platform.
-
-Its goal is to make the process of moving from raw datasets to meaningful analytical and predictive outcomes more accessible, structured, and efficient.
-
-## 👩‍💻 Author
-
-**Vemula Sri Lasya**  
-B.Tech – Computer Science and Engineering
-
-[GitHub Profile](https://github.com/lasya276)
+**Note:** Cloud upload functionality requires the appropriate Vercel Blob configuration and upload-service environment variables. Configure these locally before testing cloud uploads.
 
 ---
 
-⭐ If you find ModelMind interesting, consider giving this repository a star!
+## ☁️ Deployment
+
+The application is deployed using Vercel with separate services for the frontend, FastAPI backend, and upload service.
+
+- **Frontend:** React + Vite
+- **Backend:** FastAPI
+- **Upload Service:** Node.js
+- **Storage:** Private Vercel Blob
+
+Cloud authentication uses Vercel's request-scoped OIDC context, allowing the backend to resolve supported credentials from incoming requests.
+
+---
+
+## 🎯 Project Objective
+
+The goal of DataAtlas is to make data analysis and machine learning experimentation more accessible by combining dataset understanding, preprocessing, visualization, and model experimentation into a single platform.
+
+It demonstrates the practical integration of full-stack development, data engineering concepts, machine learning workflows, cloud storage, API development, automated testing, and cloud deployment.
+
+---
+
+## 👩‍💻 Author
+
+**Vemula Sri Lasya**
+
+- GitHub: [@lasya276](https://github.com/lasya276)
+
+---
+
+⭐ If you find this project interesting, consider giving the repository a star!
